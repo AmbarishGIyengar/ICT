@@ -162,7 +162,7 @@ end_2024 = pd.Timestamp('2024-04-19 23:59:59')
 df_2024_range = df_time.loc[start_2024:end_2024]
 
 if not df_2024_range.empty:
-    ohlc_15m_2024 = build_ohlc(df_2024_range, '15T')
+    ohlc_15m_2024 = build_ohlc(df_2024_range, '15min')
     ohlc_15m_2024 = detect_swings(ohlc_15m_2024, lookback=2)
     ohlc_15m_2024 = detect_bos_choch(ohlc_15m_2024) # Add BOS and CHOCH detection
     addplots_2024 = build_structure_plots(ohlc_15m_2024)
@@ -179,7 +179,7 @@ if not df_2024_range.empty:
         savefig='nifty_candlestick_15m_2024_BOS_CHOCH.png',
     )
 
-    print("\nCandlestick visualization saved as 'nifty_candlestick_15m_2024_04_15_19.png'")
+    print("\nCandlestick visualization saved as 'nifty_candlestick_15m_2024_BOS_CHOCH.png'")
 else:
     print("\nNo data found for 2024-04-15 to 2024-04-19.")
 
@@ -187,7 +187,7 @@ else:
 df_2025 = df_time[df_time.index.year == 2025]
 
 if not df_2025.empty:
-    ohlc_15m_2025 = build_ohlc(df_2025, '15T')
+    ohlc_15m_2025 = build_ohlc(df_2025, '15min')
     ohlc_15m_2025 = detect_swings(ohlc_15m_2025, lookback=2)
     ohlc_15m_2025 = detect_bos_choch(ohlc_15m_2025) # Add BOS and CHOCH detection
 
@@ -205,7 +205,7 @@ if not df_2025.empty:
         savefig='nifty_candlestick_15m_2025_BOS_CHOCH.png',
     )
 
-    print("\nCandlestick visualization saved as 'nifty_candlestick_15m_2025.png'")
+    print("\nCandlestick visualization saved as 'nifty_candlestick_15m_2025_BOS_CHOCH.png'")
 else:
     print("\nNo data found for year 2025.")
 
